@@ -33,6 +33,11 @@ export type PublicUserProfile = Pick<
   ownedCafes?: OwnedCafe[];  // backend chỉ trả quán đã duyệt
 };
 
+export type OwnerOption = Pick<
+  User,
+  'id' | 'full_name'  | 'email' | 'avatar_url'
+>;
+
 // export interface UserDetailResponse {
 //   success: boolean;
 //   message: string;

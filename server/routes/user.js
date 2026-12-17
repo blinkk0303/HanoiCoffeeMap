@@ -1,4 +1,4 @@
-import {getUsers, createUser, updateUser, deleteUser, getMyProfile, getPublicProfile, adminGetUserDetail} from "../controller/userController.js";
+import {getUsers, createUser, updateUser, deleteUser, getMyProfile, getPublicProfile, adminGetUserDetail, getAllOwner} from "../controller/userController.js";
 import express from "express";
 import authenticate from "../middleware/authenticate.js";
 import requireRole from "../middleware/requireRole.js";
@@ -11,7 +11,8 @@ router.get("/me",authenticate,getMyProfile);
 
 //Admin
 router.get("/", authenticate,requireRole("ADMIN"),getUsers);
-router.get("/:id",authenticate,requireRole("ADMIN"),adminGetUserDetail) 
+router.get("/owners",authenticate,requireRole("ADMIN"),getAllOwner);
+router.get("/:id",authenticate,requireRole("ADMIN"),adminGetUserDetail);
 router.post("/",authenticate,requireRole("ADMIN"), createUser);
 router.put("/:id", authenticate,requireRole("ADMIN"),updateUser);
 router.delete("/:id",authenticate,requireRole("ADMIN"), deleteUser);

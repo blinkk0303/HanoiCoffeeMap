@@ -11,4 +11,4 @@ const generateSlug = (text) => {
     .replace(/-+/g, '-')                       // nhiều gạch ngang → 1 gạch ngang
 }
 
-export default { generateSlug }
+export default generateSlug ;

@@ -1,6 +1,7 @@
 import { PaginatedResponse } from '@/types/pagination';
 import api from '../lib/axios';
-import type { User,PublicUserProfile,UserDetail } from '../types/user';
+import type { User,PublicUserProfile,UserDetail, OwnerOption } from '../types/user';
+import { ApiResponse } from '@/types/api';
 
 const BASE = '/admin/users';
 export type GetUserParams = {
@@ -29,6 +30,11 @@ export const userService = {
     adminGetUserDetail: async(id:string): Promise<UserDetail> => {
         const res = await api.get(`${BASE}/${id}`);
         return res.data.data;
+    },    
+
+    getAllOwner: async() : Promise<OwnerOption[]> => {
+        const res = await api.get<ApiResponse<OwnerOption[]>>(`${BASE}/owners`);
+        console.log("ALL OWNER",res)
+        return res.data.data;
     }
-    
 }

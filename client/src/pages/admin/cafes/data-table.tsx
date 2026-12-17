@@ -23,10 +23,13 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+// import useNavigation from "@/hooks/";
 
-import { features, type DataTableFeatures } from "../../../components/data-table-features";
+import { features, type DataTableFeatures } from "../../../components/ui/data-table-features";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useNavigate } from "react-router-dom";
+
 
 interface DataTableProps<TData extends RowData> {
   columns: ColumnDef<DataTableFeatures, TData>[];
@@ -47,6 +50,8 @@ export function DataTable<TData extends RowData>({
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([],);
   const [columnVisibility, setColumnVisibility] =React.useState<ColumnVisibilityState>({});
   const [rowSelection, setRowSelection] = React.useState({});
+  const navigate = useNavigate();
+
   const table = useTable({
     features,
     data,
@@ -78,6 +83,9 @@ export function DataTable<TData extends RowData>({
           }
           className="max-w-sm"
         />
+        <Button variant="default" onClick={() => navigate("/cafes/create")}>
+          Create Cafe
+        </Button>
         <DropdownMenu>
           <DropdownMenuTrigger
             render={<Button variant="outline" className="ml-auto" />}

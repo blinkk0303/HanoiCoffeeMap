@@ -10,9 +10,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import {ArrowLeft,MapPin,Phone,Globe,Clock,Wifi,Car,Star,Eye,User,
   Image as ImageIcon,
 } from "lucide-react"
+import { formatCurrency } from '@/utils/formatters';
 
-const formatPrice = (price: number) => {
-  return new Intl.NumberFormat("vi-VN").format(price) + " đ";
+const formatPrice = (price: number | null | undefined) => {
+  return formatCurrency(price);
 }
 
 const formatDate = (date:string) =>{
@@ -111,7 +112,6 @@ const CafeDetailPage = () => {
     PENDING: "Chờ duyệt",
     REJECTED: "Đã từ chối",
   };
-
 
 
   return (
@@ -238,6 +238,7 @@ const CafeDetailPage = () => {
               <p className="text-sm text-muted-foreground">Khoảng giá</p>
               <p className="mt-1 font-medium">
                 {formatPrice(cafe.price_min)} - {formatPrice(cafe.price_max)}
+                {/* {cafe.price_min} - {cafe.price_max} */}
               </p>
             </div>
 
@@ -315,7 +316,7 @@ const CafeDetailPage = () => {
                   Giờ hoạt động
                 </p>
                 <p className="text-sm font-medium">
-                  {formatTime(cafe.open_time)} - {formatTime(cafe.close_time)}
+                  {cafe.open_time} - {cafe.close_time}
                 </p>
               </div>
             </div>
@@ -426,6 +427,7 @@ const CafeDetailPage = () => {
                   {cafe.menu_items.map((item) => (
                     <tr key={item.id} className="border-b last:border-0">
                       <td className="py-3 pr-4 font-medium">
+                        {item.image_url}
                         {item.item_name}
                       </td>
 

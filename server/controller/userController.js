@@ -61,12 +61,23 @@ export const adminGetUserDetail = catchAsync(async(req,res,next)=> {
     })
 });
 
+export const getAllOwner = catchAsync(async(req,res,next) => {
+    const owners = await UserModel.findAllOwner();
+    console.log("owners",owners)
+    if(!owners || owners.length === 0){return next(new AppError("Không tìm thấy owner",404))}
+    return res.status(200).json({
+        success: true,
+        message: "Lấy danh sách chủ sở hữu thành công",
+        data: owners
+    })
+});
+
 export const createUser = catchAsync(async(req,res) => {
         const {email, password_hash,full_name, phone, avatar_url, role, is_active} = req.body;
         const user = await UserModel.createUser({email, password_hash,full_name, phone, avatar_url, role, is_active});
         res.status(201).json({
             success: true,
-            message: 'Tạo người dùng thành công',
+            message: `Thêm người dùng ${user.full_name} thành công`,
             data: user
         })
 });
