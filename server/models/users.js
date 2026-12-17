@@ -1,3 +1,4 @@
+import { query } from 'express-validator';
 import pool from '../config/db.js';
 
 const UserModel = {
@@ -73,11 +74,23 @@ const UserModel = {
 
     },
 
-    // xoa nguoi dung - admin
+    // xoa nguoi dung 
     async deleteUser(id) {
         const query = `delete from users where id = $1 returning *`;
         const result = await pool.query(query, [id]);
         return result.rows[0];
+    },
+
+    //check owner_id => object user[role="OWNER"]
+    async findOwnerById(owner_id){
+        const query = `select id,full_name,email,role from users where id = $1 AND role = 'OWNER' LIMIT 1`;
+        const result = await pool.query(query,[owner_id]);
+        return result.rows[0] || null;
+    },
+
+    async findAllOwner(){
+        const result = await pool.query(`select id,full_name,email,avatar_url from users where role = 'OWNER' order by created_at desc`);
+        return result.rows;
     },
 
     // ========== cac ham lien quan den dang nhap, dang ky, quen mat khau, doi mat khau se duoc viet o day ==========

@@ -1,5 +1,5 @@
 import AdminLayout from '@/components/admin/AdminLayout'
-import { AppSidebar } from '@/components/app-sidebar'
+import { AppSidebar } from '@/components/ui/app-sidebar'
 import { SidebarProvider } from '@/components/ui/sidebar'
 import React from 'react'
 import CafesPage from './cafes/CafesPage'

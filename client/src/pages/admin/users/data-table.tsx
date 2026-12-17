@@ -24,7 +24,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-import { features, type DataTableFeatures } from "../../../components/data-table-features";
+import { features, type DataTableFeatures } from "../../../components/ui/data-table-features";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 

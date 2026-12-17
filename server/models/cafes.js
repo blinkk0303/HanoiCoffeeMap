@@ -65,6 +65,7 @@ const CafeModel = {
                     'category', m.category,
                     'item_name', m.item_name,
                     'price', m.price,
+                    'image_url', m.image_url,
                     'is_available', m.is_available
                 ))
                 FROM menu_items m WHERE m.cafe_id = c.id
@@ -96,7 +97,7 @@ const CafeModel = {
         returning *`;
 
         //set gia tri mac dinh cho cac truong khong bat buoc
-        const values = [owner_id || null, name, slug, description ?? null, address, district, phone || null, website ?? null, latitude, longitude, open_time || null, close_time || null, price_min ?? null, price_max ?? null, wifi, has_parking ?? false, approval_status || "PENDING", operating_status || "open"];
+        const values = [owner_id ?? null, name, slug, description ?? null, address, district, phone ?? null, website ?? null, latitude, longitude, open_time ?? null, close_time ?? null, price_min ?? null, price_max ?? null, wifi, has_parking ?? false, "PENDING", "open"];
 
         const result = await pool.query(query, values);
         return result.rows[0];

@@ -8,9 +8,9 @@ const PUBLIC_PATHS = ['/auth/login', '/auth/signUp'];
 
 const api = axios.create({
   baseURL: 'http://localhost:5000/api',
-  headers: {
-    'Content-Type': 'application/json',
-  },
+  // headers: {
+  //   'Content-Type': 'application/json',
+  // },
 });
 
 // Đọc `exp` từ payload JWT (chỉ để biết khi nào hết hạn, không verify)

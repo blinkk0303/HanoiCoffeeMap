@@ -1,5 +1,5 @@
 import { createColumnHelper } from "@tanstack/react-table"
-import { type DataTableFeatures } from "../../../components/data-table-features"
+import { type DataTableFeatures } from "../../../components/ui/data-table-features"
 import { Cafe,CafeDetail } from "@/types/cafe"
 import { MoreHorizontal } from "lucide-react";
 
